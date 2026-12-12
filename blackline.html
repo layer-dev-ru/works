@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BLACK LINE — студия автодетейлинга и оклейки плёнкой в Москве. Полиуретан 200 мкм, керамика 9H, химчистка. Гарантия 5 лет, договор, фотоотчёт.">
+<meta name="theme-color" content="#0A0A0A">
+<title>BLACK LINE — детейлинг и оклейка плёнкой в Москве</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M6 26 L26 6' stroke='%23F97316' stroke-width='4'/%3E%3Cpath d='M14 28 L28 14' stroke='%23EDEDED' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: {950:'#0A0A0A',900:'#101010',850:'#151515',800:'#1A1A1A',750:'#202020',700:'#2A2A2A',600:'#3A3A3A',500:'#525252',400:'#8A8A8A',300:'#B3B3B3',200:'#D4D4D4',100:'#EDEDED'},
+        ember: {300:'#FDBA74',400:'#FB923C',DEFAULT:'#F97316',600:'#EA580C',700:'#C2410C'},
+        blaze:'#EF4444', gold:'#FBBF24', mint:'#4ADE80', sky:'#38BDF8'
+      },
+      fontFamily: {
+        display:['Unbounded','system-ui','sans-serif'],
+        sans:['Manrope','system-ui','sans-serif'],
+        mono:['"JetBrains Mono"','monospace']
+      },
+      boxShadow: {
+        glow:'0 0 44px -8px rgba(249,115,22,.45)',
+        card:'0 24px 60px -24px rgba(0,0,0,.85)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  /* ============ base ============ */
+  html{scroll-behavior:smooth;scrollbar-color:#EA580C #0A0A0A;scrollbar-width:thin}
+  body{background:#0A0A0A;color:#EDEDED;overflow-x:hidden}
+  section[id],footer[id]{scroll-margin-top:96px}
+  ::selection{background:#F97316;color:#0A0A0A}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0A0A0A;border-left:1px solid #1A1A1A}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#F97316,#C2410C);border:2px solid #0A0A0A}
+  ::-webkit-scrollbar-thumb:hover{background:#FB923C}
+  :focus-visible{outline:2px solid #F97316;outline-offset:2px}
+  [hidden]{display:none!important}
+  button[disabled]{opacity:.4;pointer-events:none}
+
+  .cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  .cut-sm{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+  .cut-lg{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+  .cut:focus-visible,.cut-sm:focus-visible{outline-offset:-3px}
+
+  .txt-outline{-webkit-text-stroke:1.5px #EDEDED;color:transparent}
+  .txt-outline-dim{-webkit-text-stroke:1px rgba(237,237,237,.13);color:transparent}
+  .txt-outline-ember{-webkit-text-stroke:1px rgba(249,115,22,.4);color:transparent}
+  @supports not (-webkit-text-stroke:1px black){.txt-outline{color:#EDEDED}.txt-outline-dim{color:rgba(237,237,237,.1)}.txt-outline-ember{color:rgba(249,115,22,.3)}}
+  @media(max-width:640px){.txt-outline{-webkit-text-stroke-width:1px}}
+
+  .grad-text{background:linear-gradient(92deg,#FDBA74 0%,#F97316 34%,#EF4444 72%,#FBBF24 105%);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 7s ease-in-out infinite alternate}
+  @keyframes gradShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+  .grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ============ header ============ */
+  .site-header{background:linear-gradient(180deg,rgba(10,10,10,.78),rgba(10,10,10,0));border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
+  .site-header.scrolled{background:rgba(10,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#242424}
+  .nav-link{position:relative;color:#B3B3B3;transition:color .25s;padding:4px 0}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:linear-gradient(90deg,#F97316,#EF4444);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .nav-link:hover{color:#EDEDED}
+  .nav-link.active{color:#F97316}
+  .nav-link.active::after{transform:scaleX(1)}
+
+  /* ============ reveal ============ */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ============ hero atmosphere ============ */
+  .glow-a,.glow-b,.glow-c{position:absolute;border-radius:9999px;pointer-events:none;filter:blur(10px)}
+  .glow-a{width:640px;height:640px;top:-220px;right:-160px;background:radial-gradient(circle,rgba(249,115,22,.17),rgba(239,68,68,.06) 45%,transparent 70%);animation:drift1 19s ease-in-out infinite}
+  .glow-b{width:520px;height:520px;top:26%;left:-240px;background:radial-gradient(circle,rgba(234,88,12,.11),transparent 65%);animation:drift2 23s ease-in-out infinite}
+  .glow-c{width:460px;height:460px;bottom:-200px;left:30%;background:radial-gradient(circle,rgba(56,189,248,.06),transparent 65%);animation:drift1 27s ease-in-out infinite reverse}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-46px,34px) scale(1.14)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-28px) scale(1.1)}}
+  .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 32% 22%,black 25%,transparent 74%);mask-image:radial-gradient(ellipse at 32% 22%,black 25%,transparent 74%)}
+  .ember-p{position:absolute;bottom:-8px;border-radius:9999px;opacity:0;animation:rise linear infinite;pointer-events:none}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}80%{opacity:.4}100%{transform:translate(var(--dx,0px),-78vh);opacity:0}}
+
+  /* ============ car SVG ============ */
+  .car-body{stroke-dasharray:1000;stroke-dashoffset:1000;fill-opacity:0;animation:draw 2.3s cubic-bezier(.6,0,.2,1) .25s forwards,fillin 1s ease 1.7s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fillin{to{fill-opacity:1}}
+  .car-detail{opacity:0;animation:fadeIn .8s ease 1.9s forwards}
+  .car-zones{opacity:0;animation:fadeIn .7s ease 2.4s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .zone{stroke-dasharray:6 5;animation:dashMove 1.2s linear infinite}
+  @keyframes dashMove{to{stroke-dashoffset:-22}}
+  .scanband{animation:scanX 5s cubic-bezier(.45,0,.25,1) 2.9s infinite}
+  @keyframes scanX{0%{transform:translateX(0)}100%{transform:translateX(780px)}}
+  .ping-dot{transform-origin:center;transform-box:fill-box;animation:pingSoft 2s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes pingSoft{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+  .float-chip{animation:floaty 6s ease-in-out infinite}
+  .float-chip-b{animation:floaty 7s ease-in-out 1.4s infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  #carCard{transition:transform .25s ease;will-change:transform}
+  .tilt-wrap{perspective:1200px}
+  .hud-corner{position:absolute;width:16px;height:16px;border-color:rgba(249,115,22,.55)}
+
+  /* ============ marquee ============ */
+  .marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ============ calculator ============ */
+  .class-card{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;background:#151515;border:1px solid #2A2A2A;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s,transform .25s;width:100%}
+  .class-card:hover{border-color:#525252;transform:translateY(-2px)}
+  .class-card.selected{border-color:#F97316;background:rgba(249,115,22,.06);box-shadow:0 0 0 1px #F97316,0 14px 40px -14px rgba(249,115,22,.35)}
+  .class-card .car-sil{stroke:#525252;fill:#1A1A1A;transition:stroke .25s,fill .25s}
+  .class-card .car-sil-w{stroke:#525252;transition:stroke .25s}
+  .class-card.selected .car-sil{stroke:#F97316;fill:rgba(249,115,22,.09)}
+  .class-card.selected .car-sil-w{stroke:#FB923C}
+  .sel-badge{position:absolute;top:8px;right:8px;width:20px;height:20px;background:#F97316;color:#0A0A0A;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+  .class-card.selected .sel-badge{opacity:1;transform:scale(1)}
+  @media(min-width:640px){.class-card{flex-direction:column;text-align:center;gap:8px}}
+
+  .svc-row{display:flex;align-items:center;gap:14px;padding:15px 16px;background:#151515;border:1px solid #2A2A2A;cursor:pointer;transition:border-color .25s,background .25s}
+  .svc-row:hover{border-color:#525252}
+  .svc-row:focus-within{border-color:#F97316}
+  .svc-row.selected{border-color:rgba(249,115,22,.65);background:rgba(249,115,22,.045)}
+  .tickbox{width:20px;height:20px;flex:none;border:2px solid #525252;background:#101010;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+  .tickbox svg{opacity:0;transition:opacity .2s}
+  .svc-row.selected .tickbox{background:#F97316;border-color:#F97316}
+  .svc-row.selected .tickbox svg{opacity:1}
+  .svc-price{display:inline-block}
+  .svc-price.flash{animation:flashP .65s ease}
+  @keyframes flashP{0%{color:#FBBF24;text-shadow:0 0 14px rgba(251,191,36,.7)}100%{color:#EDEDED}}
+  .svc-row.rowflash{animation:rowFlash 1.3s ease}
+  @keyframes rowFlash{0%{box-shadow:0 0 0 2px rgba(249,115,22,.9),0 0 30px rgba(249,115,22,.3)}100%{box-shadow:0 0 0 2px transparent}}
+
+  .opt-chip{display:flex;align-items:center;gap:10px;padding:11px 15px;background:#1A1A1A;border:1px solid #3A3A3A;cursor:pointer;transition:border-color .25s,background .25s;text-align:left}
+  .opt-chip:hover{border-color:rgba(249,115,22,.6)}
+  .opt-chip .oc-ic{width:18px;height:18px;flex:none;border:1.5px solid #525252;display:flex;align-items:center;justify-content:center;color:#8A8A8A;transition:all .2s}
+  .opt-chip .ic-check{display:none}
+  .opt-chip.active{border-color:#F97316;background:rgba(249,115,22,.09)}
+  .opt-chip.active .oc-ic{background:#F97316;border-color:#F97316;color:#0A0A0A}
+  .opt-chip.active .ic-check{display:block}
+  .opt-chip.active .ic-plus{display:none}
+  .opt-chip.active .opt-price{color:#FB923C}
+  .opt-chip.locked{opacity:.42;cursor:not-allowed}
+  .opt-chip.locked:hover{border-color:#3A3A3A}
+
+  .sum-row{display:flex;align-items:baseline;font-size:13px;padding:5px 0;color:#D4D4D4}
+  .sum-name{flex:none;max-width:65%}
+  .sum-dots{flex:1;border-bottom:1px dashed #3A3A3A;margin:0 8px;transform:translateY(-3px)}
+  .sum-price{flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:#EDEDED}
+  .sum-discount{color:#4ADE80}
+  .sum-discount .sum-price{color:#4ADE80}
+  .sum-discount .sum-dots{border-color:rgba(74,222,128,.35)}
+  #sumHint{border-left:2px solid;padding:10px 12px;font-size:12px;line-height:1.5;display:flex;gap:8px;align-items:flex-start;transition:all .3s}
+  #sumHint[data-tone="info"]{border-color:#38BDF8;background:rgba(56,189,248,.06);color:#7DD3FC}
+  #sumHint[data-tone="warn"]{border-color:#FBBF24;background:rgba(251,191,36,.06);color:#FDE68A}
+  #sumHint[data-tone="ok"]{border-color:#4ADE80;background:rgba(74,222,128,.06);color:#86EFAC}
+  .live-dot{width:7px;height:7px;border-radius:99px;background:#4ADE80;box-shadow:0 0 8px #4ADE80;animation:pulseDot 1.6s ease infinite}
+  @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ============ mobile bar ============ */
+  #mobileBar{transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  #mobileBar.show{transform:translateY(0)}
+
+  /* ============ modal & menu ============ */
+  .modal-scrim{opacity:0;transition:opacity .3s}
+  .modal-panel{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .modal.open .modal-scrim{opacity:1}
+  .modal.open .modal-panel{opacity:1;transform:none}
+  .modal-panel.shake{animation:shake .45s ease}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+  .field{width:100%;background:#101010;border:1px solid #2A2A2A;color:#EDEDED;padding:12px 14px;font-size:14px;transition:border-color .2s,box-shadow .2s}
+  .field::placeholder{color:#525252}
+  .field:focus{outline:none;border-color:#F97316;box-shadow:0 0 0 3px rgba(249,115,22,.16)}
+  .field.err{border-color:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.14)}
+  select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F97316' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:40px}
+  .spinner{width:16px;height:16px;border:2px solid rgba(10,10,10,.3);border-top-color:#0A0A0A;border-radius:99px;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #okCheck circle{stroke-dasharray:190;stroke-dashoffset:190}
+  #okCheck path{stroke-dasharray:60;stroke-dashoffset:60}
+  #okCheck.play circle{animation:draw .7s ease forwards}
+  #okCheck.play path{animation:draw .45s ease .55s forwards}
+  .ok-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:7px 0;border-bottom:1px dashed #2A2A2A;color:#8A8A8A}
+  .ok-row b{color:#EDEDED;font-weight:600;text-align:right}
+  .ok-row:last-child{border-bottom:0}
+  .menu-scrim{opacity:0;transition:opacity .3s}
+  .m-item{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+  #mobileMenu.open .menu-scrim{opacity:1}
+  #mobileMenu.open .m-item{opacity:1;transform:none}
+  #mobileMenu.open .m-item:nth-child(1){transition-delay:.06s}
+  #mobileMenu.open .m-item:nth-child(2){transition-delay:.12s}
+  #mobileMenu.open .m-item:nth-child(3){transition-delay:.18s}
+  #mobileMenu.open .m-item:nth-child(4){transition-delay:.24s}
+  #mobileMenu.open .m-item:nth-child(5){transition-delay:.3s}
+
+  /* ============ toasts ============ */
+  .toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#151515;border:1px solid rgba(249,115,22,.5);padding:11px 16px;font-size:13px;color:#EDEDED;box-shadow:0 24px 60px -24px rgba(0,0,0,.85);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;max-width:min(92vw,420px)}
+  .toast.in{opacity:1;transform:none}
+  .toast.out{opacity:0;transform:translateY(8px)}
+  .toast-ok .toast-ic{color:#4ADE80}
+  .toast-warn{border-color:rgba(251,191,36,.5)}
+  .toast-warn .toast-ic{color:#FBBF24}
+  .toast-ic{flex:none;display:flex}
+
+  /* ============ misc ============ */
+  .map-ping{transform-origin:center;transform-box:fill-box;animation:pingSoft 2.2s cubic-bezier(0,0,.2,1) infinite}
+  .svc-card .hairline{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .svc-card:hover .hairline{width:100%}
+  [data-add] .i-check{display:none}
+  [data-add].added .i-check{display:inline-flex}
+  [data-add].added .i-arrow{display:none}
+  [data-add].added{border-color:#F97316;background:rgba(249,115,22,.1);color:#FB923C}
+  .stripes{background-image:repeating-linear-gradient(135deg,rgba(10,10,10,.14) 0 14px,transparent 14px 30px)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .reveal{opacity:1!important;transform:none!important}
+    .marquee-track{animation:none!important}
+    .scanband{animation:none!important;opacity:0}
+  }
+</style>
+</head>
+
+<body class="font-sans antialiased bg-ink-950 text-ink-100">
+
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" class="fixed top-0 left-0 h-[2px] z-[60] w-0 bg-gradient-to-r from-ember via-blaze to-gold" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader" class="site-header fixed top-0 inset-x-0 z-50">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 group" aria-label="BLACK LINE — на главную">
+      <svg viewBox="0 0 32 32" class="w-9 h-9 flex-none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" fill="#101010" stroke="#2A2A2A"/>
+        <path d="M6 26 L26 6" stroke="#F97316" stroke-width="4"/>
+        <path d="M14 28 L28 14" stroke="#EDEDED" stroke-width="2" opacity=".9"/>
+        <path d="M4 18 L18 4" stroke="#525252" stroke-width="2"/>
+      </svg>
+      <span class="leading-none">
+        <span class="font-display font-extrabold text-lg tracking-wide block">BLACK<span class="text-ember">LINE</span></span>
+        <span class="font-mono text-[8px] tracking-[0.38em] text-ink-500 block mt-1">DETAILING • PPF • CERAMIC</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold" aria-label="Основная навигация">
+      <a href="#uslugi" class="nav-link" data-navlink="uslugi">Услуги</a>
+      <a href="#etapy" class="nav-link" data-navlink="etapy">Этапы</a>
+      <a href="#calc" class="nav-link" data-navlink="calc">Калькулятор</a>
+      <a href="#kontakty" class="nav-link" data-navlink="kontakty">Контакты</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="tel:+74951207799" class="hidden xl:flex items-center gap-2.5 font-mono text-sm text-ink-200 hover:text-ember transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        +7 (495) 120-77-99
+      </a>
+      <button type="button" data-book class="cut-sm bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-xs tracking-widest px-5 py-3 transition-colors shadow-glow">Записаться</button>
+      <button type="button" id="burgerBtn" class="lg:hidden w-11 h-11 border border-ink-600 hover:border-ember text-ink-200 hover:text-ember transition-colors flex items-center justify-center" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div id="mobileMenu" class="fixed inset-0 z-[80] lg:hidden" hidden role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="menu-scrim absolute inset-0 bg-ink-950/95 backdrop-blur-md"></div>
+  <div class="relative h-full flex flex-col p-6 pt-5">
+    <div class="flex items-center justify-between h-14">
+      <span class="font-display font-extrabold text-lg">BLACK<span class="text-ember">LINE</span></span>
+      <button type="button" id="menuClose" class="w-11 h-11 border border-ink-600 hover:border-ember text-ink-200 hover:text-ember transition-colors flex items-center justify-center" aria-label="Закрыть меню">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="flex-1 flex flex-col justify-center gap-6" aria-label="Мобильная навигация">
+      <a href="#uslugi" class="m-item m-link nav-link font-display font-bold uppercase text-2xl flex items-baseline gap-4" data-navlink="uslugi"><span class="font-mono text-xs text-ember">01</span>Услуги</a>
+      <a href="#etapy" class="m-item m-link nav-link font-display font-bold uppercase text-2xl flex items-baseline gap-4" data-navlink="etapy"><span class="font-mono text-xs text-ember">02</span>Этапы</a>
+      <a href="#calc" class="m-item m-link nav-link font-display font-bold uppercase text-2xl flex items-baseline gap-4" data-navlink="calc"><span class="font-mono text-xs text-ember">03</span>Калькулятор</a>
+      <a href="#kontakty" class="m-item m-link nav-link font-display font-bold uppercase text-2xl flex items-baseline gap-4" data-navlink="kontakty"><span class="font-mono text-xs text-ember">04</span>Контакты</a>
+      <div class="m-item pt-4 flex flex-col gap-4">
+        <a href="tel:+74951207799" class="font-mono text-lg text-ink-200">+7 (495) 120-77-99</a>
+        <button type="button" data-book class="m-link cut-sm bg-ember text-black font-extrabold uppercase text-sm tracking-widest px-6 py-4 w-full">Записаться на осмотр</button>
+      </div>
+    </nav>
+    <p class="font-mono text-[10px] tracking-[0.3em] text-ink-500 uppercase">Москва • Ежедневно 10:00–22:00</p>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="top" class="relative overflow-hidden pt-32 lg:pt-40 pb-16 lg:pb-24">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow-a" aria-hidden="true"></div>
+  <div class="glow-b" aria-hidden="true"></div>
+  <div class="glow-c" aria-hidden="true"></div>
+  <div id="embers" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+  <div id="heroWord" class="absolute -bottom-8 left-0 font-display font-black uppercase text-[15vw] leading-none whitespace-nowrap txt-outline-dim select-none pointer-events-none" aria-hidden="true">PROTECTION</div>
+
+  <div class="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+      <div class="lg:col-span-7">
+        <p class="reveal flex items-center gap-3 font-mono text-[11px] tracking-[0.28em] text-ember uppercase">
+          <span class="h-[2px] w-8 bg-gradient-to-r from-ember to-blaze"></span>
+          Студия детейлинга и оклейки • Москва
+          <span class="live-dot" aria-hidden="true"></span>
+        </p>
+        <h1 class="reveal mt-6 font-display font-black uppercase leading-[1.05] tracking-tight text-[clamp(2rem,4.8vw,3.8rem)]" data-delay="100">
+          <span class="block">Защита кузова</span>
+          <span class="block grad-text">полиуретаном</span>
+          <span class="block txt-outline text-[clamp(1.55rem,3.6vw,2.85rem)] mt-1">и керамикой 9H</span>
+        </h1>
+        <p class="reveal mt-6 max-w-xl text-ink-300 text-base sm:text-lg leading-relaxed" data-delay="200">
+          Оклеиваем зоны риска полиуретаном <span class="text-ink-100 font-semibold">200 мкм</span> и запечатываем ЛКП керамикой <span class="text-ink-100 font-semibold">9H</span>. Сколы, пескоструй, реагенты и жёсткие мойки остаются снаружи — кузов выглядит новым годами.
+        </p>
+        <div class="reveal mt-8 flex flex-wrap gap-4" data-delay="300">
+          <a href="#calc" class="cut bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-sm tracking-wider px-7 py-4 flex items-center gap-2.5 transition-all shadow-glow hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" class="w-4.5 h-4.5 w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>
+            Рассчитать стоимость
+          </a>
+          <button type="button" data-book class="cut border border-ink-500 hover:border-ember text-ink-100 hover:text-ember font-extrabold uppercase text-sm tracking-wider px-7 py-4 flex items-center gap-2.5 transition-colors">
+            Записаться на осмотр
+            <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="reveal mt-5 font-mono text-[11px] text-ink-500 flex items-center gap-2" data-delay="380">
+          <span class="w-1.5 h-1.5 rounded-full bg-mint inline-block" aria-hidden="true"></span>
+          Осмотр бесплатно • Ответим за 15 минут
+        </p>
+      </div>
+
+      <!-- Car visual -->
+      <div class="lg:col-span-5 reveal tilt-wrap" data-delay="250">
+        <div id="carCard" class="relative bg-ink-900 border border-ink-700 p-4 sm:p-5 shadow-card">
+          <span class="hud-corner top-0 left-0 border-t-2 border-l-2" aria-hidden="true"></span>
+          <span class="hud-corner top-0 right-0 border-t-2 border-r-2" aria-hidden="true"></span>
+          <span class="hud-corner bottom-0 left-0 border-b-2 border-l-2" aria-hidden="true"></span>
+          <span class="hud-corner bottom-0 right-0 border-b-2 border-r-2" aria-hidden="true"></span>
+
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-ink-500 uppercase px-1">
+            <span>BL-PROTECT // SCAN MODE</span>
+            <span class="flex items-center gap-2 text-mint"><span class="live-dot"></span>ACTIVE</span>
+          </div>
+
+          <svg viewBox="0 0 640 260" class="w-full h-auto mt-2" role="img" aria-label="Силуэт автомобиля: зоны риска под защитой полиуретановой плёнки">
+            <defs>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#F97316" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#F97316" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamGrad" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stop-color="#FDBA74" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#FDBA74" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="fBlur6"><feGaussianBlur stdDeviation="6"/></filter>
+              <clipPath id="carClip"><use href="#carBody"/></clipPath>
+              <g id="wheelDef">
+                <circle r="34" fill="#0D0D0D" stroke="#383838" stroke-width="3"/>
+                <circle r="26" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="20 144" transform="rotate(120)" opacity=".85"/>
+                <circle r="21" fill="#141414" stroke="#4B4B4B" stroke-width="2"/>
+                <g stroke="#4B4B4B" stroke-width="3" stroke-linecap="round">
+                  <line y1="-7" y2="-19"/><line y1="-7" y2="-19" transform="rotate(72)"/><line y1="-7" y2="-19" transform="rotate(144)"/><line y1="-7" y2="-19" transform="rotate(216)"/><line y1="-7" y2="-19" transform="rotate(288)"/>
+                </g>
+                <circle r="6" fill="#161616" stroke="#F97316" stroke-width="1.5"/>
+              </g>
+            </defs>
+
+            <!-- floor grid -->
+            <g stroke="#1C1C1C" stroke-width="1">
+              <line x1="20" y1="222" x2="620" y2="222" opacity=".8"/>
+              <line x1="34" y1="234" x2="606" y2="234" opacity=".5"/>
+              <line x1="52" y1="248" x2="588" y2="248" opacity=".3"/>
+              <g opacity=".35">
+                <line x1="80" y1="212" x2="50" y2="256"/><line x1="160" y1="212" x2="140" y2="256"/><line x1="240" y1="212" x2="230" y2="256"/><line x1="320" y1="212" x2="320" y2="256"/><line x1="400" y1="212" x2="410" y2="256"/><line x1="480" y1="212" x2="500" y2="256"/><line x1="560" y1="212" x2="590" y2="256"/>
+              </g>
+            </g>
+            <line x1="20" y1="212" x2="620" y2="212" stroke="#2A2A2A" stroke-width="1.5"/>
+            <ellipse cx="316" cy="215" rx="280" ry="7" fill="#F97316" opacity=".07" filter="url(#fBlur6)"/>
+            <ellipse cx="316" cy="213" rx="268" ry="8" fill="#000" opacity=".55"/>
+
+            <!-- body -->
+            <path id="carBody" pathLength="1000" class="car-body"
+              d="M40 176 C30 172 26 160 30 148 L44 138 C80 128 120 122 168 118 C200 92 236 78 288 74 C330 70 372 72 404 82 C436 92 458 104 492 112 L540 116 C566 118 584 126 590 140 C596 152 594 164 584 172 L536 178 A44 44 0 0 0 448 178 L194 178 A44 44 0 0 0 106 178 L40 176 Z"
+              fill="#101010" stroke="#E5E5E5" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <g class="car-detail">
+              <path d="M176 116 C204 94 238 84 286 80 L298 80 L298 112 Z" fill="#161616" stroke="#333" stroke-width="1.5"/>
+              <path d="M312 80 C348 78 372 82 398 90 C420 96 436 104 456 110 L314 112 Z" fill="#161616" stroke="#333" stroke-width="1.5"/>
+              <path d="M304 80 L308 176" stroke="#262626" stroke-width="1.5"/>
+              <rect x="326" y="126" width="20" height="4" rx="2" fill="#333"/>
+              <path d="M206 168 L442 168" stroke="#F97316" stroke-width="2" opacity=".35"/>
+              <path d="M192 110 L178 102 L182 94 L196 100 Z" fill="#151515" stroke="#F97316" stroke-width="1.5"/>
+              <polygon points="34,142 -60,120 -60,172 38,150" fill="url(#beamGrad)" opacity=".3"/>
+              <path d="M34 142 L74 132 L68 146 L38 150 Z" fill="#FDBA74" filter="url(#fGlow)"/>
+              <path d="M586 130 L562 124 L566 136 L588 140 Z" fill="#EF4444" filter="url(#fGlow)"/>
+              <use href="#wheelDef" transform="translate(150 178)"/>
+              <use href="#wheelDef" transform="translate(492 178)"/>
+            </g>
+
+            <!-- risk zones -->
+            <g class="car-zones" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round">
+              <path class="zone" d="M40 176 C30 172 26 160 30 148 L44 138"/>
+              <path class="zone" d="M44 138 C80 128 120 122 168 118" opacity=".9"/>
+              <path class="zone" d="M536 178 A44 44 0 0 0 448 178" opacity=".8"/>
+              <g font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.5" fill="#FB923C" stroke="none">
+                <text x="96" y="88">КАПОТ • 200 МКМ</text>
+                <text x="22" y="112">БАМПЕР</text>
+                <text x="462" y="92">КРОМКИ / АРКИ</text>
+              </g>
+              <g stroke="rgba(249,115,22,.5)" stroke-width="1">
+                <line x1="150" y1="94" x2="136" y2="120"/>
+                <line x1="40" y1="118" x2="36" y2="142"/>
+                <line x1="500" y1="98" x2="505" y2="130"/>
+              </g>
+              <g fill="#F97316" stroke="none">
+                <circle cx="136" cy="120" r="3"/><circle class="ping-dot" cx="136" cy="120" r="3"/>
+                <circle cx="36" cy="142" r="3"/><circle class="ping-dot" cx="36" cy="142" r="3" style="animation-delay:.7s"/>
+                <circle cx="505" cy="130" r="3"/><circle class="ping-dot" cx="505" cy="130" r="3" style="animation-delay:1.3s"/>
+              </g>
+            </g>
+
+            <!-- scan -->
+            <g clip-path="url(#carClip)">
+              <rect class="scanband" x="-130" y="60" width="110" height="130" fill="url(#scanGrad)"/>
+            </g>
+          </svg>
+
+          <div class="float-chip absolute top-12 right-3 sm:right-5 bg-ink-950/90 border border-ember/40 backdrop-blur px-3 py-2 flex items-center gap-2.5">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-ember flex-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5.5-3.4 9-8 10.5C7.4 20 4 16.5 4 11V6z"/><path d="M8.5 11.5l2.5 2.5 4.5-4.5"/></svg>
+            <span class="leading-tight"><span class="font-mono text-[10px] text-ember block">ПОЛИУРЕТАН</span><span class="text-[9px] text-ink-400 block">самовосстановление</span></span>
+          </div>
+          <div class="float-chip-b absolute bottom-20 left-3 sm:left-5 bg-ink-950/90 border border-sky/40 backdrop-blur px-3 py-2 flex items-center gap-2.5">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky flex-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg>
+            <span class="leading-tight"><span class="font-mono text-[10px] text-sky block">КЕРАМИКА 9H</span><span class="text-[9px] text-ink-400 block">гидрофоб 24 мес</span></span>
+          </div>
+
+          <div class="flex items-center justify-between border-t border-ink-800 pt-3 mt-2 font-mono text-[10px] text-ink-400 px-1">
+            <span>ПЛЁНКА <span class="text-ember">200 МКМ</span></span><span class="text-ink-600">//</span>
+            <span>КЕРАМИКА <span class="text-ember">9H</span></span><span class="text-ink-600">//</span>
+            <span>ГАРАНТИЯ <span class="text-ember">5 ЛЕТ</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 facts -->
+    <div class="grid sm:grid-cols-3 gap-4 mt-14">
+      <div class="reveal" data-delay="150">
+        <div class="relative h-full flex gap-4 items-start bg-ink-900/80 border border-ink-700 hover:border-ember/50 transition-colors p-5 overflow-hidden">
+          <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-ember to-blaze" aria-hidden="true"></span>
+          <span class="w-11 h-11 flex-none border border-ink-600 bg-ink-800 text-ember flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5.5-3.4 9-8 10.5C7.4 20 4 16.5 4 11V6z"/><path d="M8.5 11.5l2.5 2.5 4.5-4.5"/></svg>
+          </span>
+          <span><span class="font-display font-bold text-[13px] uppercase tracking-wide block">Гарантия 5 лет</span><span class="text-xs text-ink-400 mt-1.5 block leading-relaxed">На плёнку и работу. Официально, с гарантийным талоном и паспортом материала.</span></span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="250">
+        <div class="relative h-full flex gap-4 items-start bg-ink-900/80 border border-ink-700 hover:border-ember/50 transition-colors p-5 overflow-hidden">
+          <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-ember to-blaze" aria-hidden="true"></span>
+          <span class="w-11 h-11 flex-none border border-ink-600 bg-ink-800 text-ember flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 12h6M9 16h4"/></svg>
+          </span>
+          <span><span class="font-display font-bold text-[13px] uppercase tracking-wide block">Работаем по договору</span><span class="text-xs text-ink-400 mt-1.5 block leading-relaxed">Фиксируем цену, сроки и объём до начала работ. Никаких доплат «по ходу».</span></span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="350">
+        <div class="relative h-full flex gap-4 items-start bg-ink-900/80 border border-ink-700 hover:border-sky/50 transition-colors p-5 overflow-hidden">
+          <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-sky to-ember" aria-hidden="true"></span>
+          <span class="w-11 h-11 flex-none border border-ink-600 bg-ink-800 text-sky flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </span>
+          <span><span class="font-display font-bold text-[13px] uppercase tracking-wide block">Фотоотчёт каждого этапа</span><span class="text-xs text-ink-400 mt-1.5 block leading-relaxed">Разбор, подготовка, оклейка, выдача — все фото прямо в вашем чате.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee border-y border-ink-800 bg-[#0D0D0D] py-4 overflow-hidden" aria-hidden="true">
+  <div class="marquee-track font-mono text-xs tracking-[0.25em] text-ink-400 uppercase">
+    <div class="flex items-center flex-none">
+      <span class="mx-6">XPEL Ultimate Plus</span><span class="text-ember">//</span><span class="mx-6">SunTek Ultra</span><span class="text-ember">//</span><span class="mx-6">LLumar Valor</span><span class="text-ember">//</span><span class="mx-6">GYEON Q² Mohs+</span><span class="text-ember">//</span><span class="mx-6">Koch Chemie</span><span class="text-ember">//</span><span class="mx-6">RUPES</span><span class="text-ember">//</span><span class="mx-6">3M Pro Series</span><span class="text-ember">//</span><span class="mx-6">CarPro</span><span class="text-ember">//</span>
+    </div>
+    <div class="flex items-center flex-none">
+      <span class="mx-6">XPEL Ultimate Plus</span><span class="text-ember">//</span><span class="mx-6">SunTek Ultra</span><span class="text-ember">//</span><span class="mx-6">LLumar Valor</span><span class="text-ember">//</span><span class="mx-6">GYEON Q² Mohs+</span><span class="text-ember">//</span><span class="mx-6">Koch Chemie</span><span class="text-ember">//</span><span class="mx-6">RUPES</span><span class="text-ember">//</span><span class="mx-6">3M Pro Series</span><span class="text-ember">//</span><span class="mx-6">CarPro</span><span class="text-ember">//</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="uslugi" class="relative py-24 lg:py-32">
+  <div class="absolute top-0 left-0 w-[500px] h-[400px] pointer-events-none" style="background:radial-gradient(circle at 20% 10%,rgba(249,115,22,.06),transparent 65%)" aria-hidden="true"></div>
+  <div class="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="font-mono text-[11px] text-ember tracking-[0.3em] uppercase flex items-center gap-3"><span class="h-[2px] w-8 bg-gradient-to-r from-ember to-blaze"></span>[ 01 // УСЛУГИ ]</p>
+        <h2 class="font-display font-extrabold uppercase text-[clamp(1.6rem,3.2vw,2.6rem)] leading-tight mt-4">Три уровня <span class="grad-text">защиты</span></h2>
+      </div>
+      <p class="max-w-md text-sm text-ink-400 leading-relaxed lg:text-right">Пакеты комбинируются: от двух услуг — скидка до 15%. Цены указаны для седана; точный расчёт для вашего класса — в калькуляторе ниже.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+      <!-- 01 film -->
+      <div class="reveal" data-delay="0">
+        <article class="svc-card group relative h-full flex flex-col bg-ink-850 border border-ink-700 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-ember/60 hover:shadow-glow cut overflow-hidden">
+          <span class="hairline absolute top-0 left-0 h-[2px] w-16 bg-gradient-to-r from-ember to-blaze" aria-hidden="true"></span>
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-sm text-ink-500">/01</span>
+            <span class="w-12 h-12 border border-ink-600 bg-ink-800 text-ember flex items-center justify-center transition-transform duration-300 group-hover:rotate-6">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase mt-6 leading-snug">Оклейка зон риска</h3>
+          <p class="text-sm text-ink-400 mt-3 leading-relaxed">Полиуретановая плёнка 200 мкм на капот, бампер, крылья и зеркала. Самовосстанавливающийся топ-коут: мелкие царапины затягиваются на солнце.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink-300">
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Капот и передний бампер</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Крылья, зеркала, полоса на крышу</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Пороги и кромки дверей</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Зона погрузки бампера</li>
+          </ul>
+          <div class="mt-auto pt-6">
+            <div class="border-t border-ink-700 pt-5">
+              <span class="font-mono text-[10px] text-ink-500 uppercase tracking-widest">Стоимость</span>
+              <div class="font-display font-bold text-2xl text-ember mt-1">от 55 000 ₽</div>
+              <span class="text-[11px] text-ink-500">седан • 2 дня • гарантия 5 лет</span>
+            </div>
+            <div class="mt-5 flex gap-3">
+              <button type="button" data-add="film" class="cut-sm flex-1 border border-ember/50 text-ember hover:bg-ember hover:text-black transition-colors px-4 py-3 text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="add-label">В калькулятор</span>
+                <svg viewBox="0 0 24 24" class="i-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" class="i-check w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>
+              </button>
+              <button type="button" data-book="film" class="w-12 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="Записаться на оклейку зон риска">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 02 ceramic (hit) -->
+      <div class="reveal lg:-mt-5" data-delay="120">
+        <article class="svc-card group relative h-full flex flex-col bg-ink-850 border border-ember/50 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-ember hover:shadow-glow cut overflow-visible shadow-card">
+          <span class="absolute -top-3 right-6 bg-gradient-to-r from-ember to-blaze text-black font-mono font-bold text-[10px] tracking-widest px-3 py-1.5 flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3 h-3" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5 4.5 9 0 3-2 5.5-4.5 5.5S7.5 14 7.5 11c0-2 1-3.2 1.7-4.8.9 1 1.4 1.6 1.9 2.8.6-2.4.9-4.5.9-7z"/></svg>
+            ХИТ
+          </span>
+          <span class="hairline absolute top-0 left-0 h-[2px] w-24 bg-gradient-to-r from-ember via-blaze to-gold" aria-hidden="true"></span>
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-sm text-ink-500">/02</span>
+            <span class="w-12 h-12 border border-ember/40 bg-ink-800 text-ember flex items-center justify-center transition-transform duration-300 group-hover:rotate-6">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/><path d="M19 3l.6 2 2 .6-2 .6L19 8.2l-.6-2-2-.6 2-.6z"/></svg>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase mt-6 leading-snug">Полировка и керамика</h3>
+          <p class="text-sm text-ink-400 mt-3 leading-relaxed">Убираем паутинку и голограммы, возвращаем глубину цвета. Керамика 9H в два слоя — гидрофоб и зеркальный блеск на 24 месяца.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink-300">
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Восстановительная полировка в 2 шага</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Керамика 9H — 2 слоя + ИК-сушка</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Гидрофобный эффект и антиграффити</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Идеальная база под оклейку плёнкой</li>
+          </ul>
+          <div class="mt-auto pt-6">
+            <div class="border-t border-ink-700 pt-5">
+              <span class="font-mono text-[10px] text-ink-500 uppercase tracking-widest">Стоимость</span>
+              <div class="font-display font-bold text-2xl text-ember mt-1">от 35 000 ₽</div>
+              <span class="text-[11px] text-ink-500">седан • 2 дня • эффект 24 мес</span>
+            </div>
+            <div class="mt-5 flex gap-3">
+              <button type="button" data-add="ceramic" class="cut-sm flex-1 bg-ember hover:bg-ember-400 text-black transition-colors px-4 py-3 text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="add-label">В калькулятор</span>
+                <svg viewBox="0 0 24 24" class="i-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" class="i-check w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>
+              </button>
+              <button type="button" data-book="ceramic" class="w-12 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="Записаться на полировку и керамику">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 03 clean -->
+      <div class="reveal" data-delay="240">
+        <article class="svc-card group relative h-full flex flex-col bg-ink-850 border border-ink-700 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-ember/60 hover:shadow-glow cut overflow-hidden">
+          <span class="hairline absolute top-0 left-0 h-[2px] w-16 bg-gradient-to-r from-ember to-blaze" aria-hidden="true"></span>
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-sm text-ink-500">/03</span>
+            <span class="w-12 h-12 border border-ink-600 bg-ink-800 text-ember flex items-center justify-center transition-transform duration-300 group-hover:rotate-6">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14c0-2 2-2.5 3.5-2.5H15c2 0 3 1 3 3v3H6z"/><path d="M8.5 11.5L7.5 5.5C7.3 4.3 8.2 3.5 9.3 3.5h1.5c1.2 0 2 .9 1.8 2l-.8 6"/><circle cx="17.5" cy="5" r="1.3"/><circle cx="20.5" cy="8" r=".9"/></svg>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase mt-6 leading-snug">Химчистка салона</h3>
+          <p class="text-sm text-ink-400 mt-3 leading-relaxed">Полная разборная химчистка: кожа, текстиль, потолок, пластик. Экстракторная сушка и озонирование — состояние нового автомобиля.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink-300">
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Кожа / текстиль / Alcantara</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Потолок, ковролин, багажник</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Озонирование и нейтрализация запахов</li>
+            <li class="flex gap-2.5"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Консервация кожи и пластика</li>
+          </ul>
+          <div class="mt-auto pt-6">
+            <div class="border-t border-ink-700 pt-5">
+              <span class="font-mono text-[10px] text-ink-500 uppercase tracking-widest">Стоимость</span>
+              <div class="font-display font-bold text-2xl text-ember mt-1">от 12 000 ₽</div>
+              <span class="text-[11px] text-ink-500">седан • 1 день • сушка включена</span>
+            </div>
+            <div class="mt-5 flex gap-3">
+              <button type="button" data-add="clean" class="cut-sm flex-1 border border-ember/50 text-ember hover:bg-ember hover:text-black transition-colors px-4 py-3 text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="add-label">В калькулятор</span>
+                <svg viewBox="0 0 24 24" class="i-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24" class="i-check w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>
+              </button>
+              <button type="button" data-book="clean" class="w-12 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="Записаться на химчистку салона">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="etapy" class="relative py-24 lg:py-28 bg-ink-900 border-y border-ink-800">
+  <div class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px" aria-hidden="true"></div>
+  <div class="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+      <div>
+        <p class="font-mono text-[11px] text-ember tracking-[0.3em] uppercase flex items-center gap-3"><span class="h-[2px] w-8 bg-gradient-to-r from-ember to-blaze"></span>[ 02 // ПРОЦЕСС ]</p>
+        <h2 class="font-display font-extrabold uppercase text-[clamp(1.6rem,3.2vw,2.6rem)] leading-tight mt-4">Как проходит <span class="grad-text">защита</span></h2>
+      </div>
+      <p class="max-w-md text-sm text-ink-400 leading-relaxed lg:text-right">Договор и чек — до начала работ. Каждый этап фотографируем и отправляем вам: вы видите, что происходит с автомобилем, даже не приезжая.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+      <div class="reveal" data-delay="0">
+        <div class="border-l-2 border-ink-700 hover:border-ember transition-colors pl-5 h-full">
+          <span class="font-display font-black text-5xl txt-outline-ember block">01</span>
+          <h3 class="font-display font-bold text-sm uppercase mt-4">Осмотр и смета</h3>
+          <p class="text-sm text-ink-400 mt-2.5 leading-relaxed">Мойка, дефектовка ЛКП, замер толщиномером. Согласуем пакет и фиксируем цену в договоре.</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 font-mono text-[10px] text-gold border border-gold/30 bg-gold/5 px-2.5 py-1"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 МИНУТ</span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="100">
+        <div class="border-l-2 border-ink-700 hover:border-ember transition-colors pl-5 h-full">
+          <span class="font-display font-black text-5xl txt-outline-ember block">02</span>
+          <h3 class="font-display font-bold text-sm uppercase mt-4">Подготовка</h3>
+          <p class="text-sm text-ink-400 mt-2.5 leading-relaxed">Деконтаминация, обезжиривание, при необходимости — полировка. Кузов стерильно чистый перед плёнкой.</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 font-mono text-[10px] text-gold border border-gold/30 bg-gold/5 px-2.5 py-1"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ДО 1 ДНЯ</span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="200">
+        <div class="border-l-2 border-ink-700 hover:border-ember transition-colors pl-5 h-full">
+          <span class="font-display font-black text-5xl txt-outline-ember block">03</span>
+          <h3 class="font-display font-bold text-sm uppercase mt-4">Оклейка и керамика</h3>
+          <p class="text-sm text-ink-400 mt-2.5 leading-relaxed">Плёнка с заворотом кромок, без стыков на видимых зонах. Керамика в 2 слоя с инфракрасной сушкой.</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 font-mono text-[10px] text-gold border border-gold/30 bg-gold/5 px-2.5 py-1"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1–2 ДНЯ</span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="300">
+        <div class="border-l-2 border-ink-700 hover:border-ember transition-colors pl-5 h-full">
+          <span class="font-display font-black text-5xl txt-outline-ember block">04</span>
+          <h3 class="font-display font-bold text-sm uppercase mt-4">Контроль и выдача</h3>
+          <p class="text-sm text-ink-400 mt-2.5 leading-relaxed">Проверка под контрольными лампами, полный фотоотчёт, гарантийный талон и паспорт плёнки.</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 font-mono text-[10px] text-gold border border-gold/30 bg-gold/5 px-2.5 py-1"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>В ДЕНЬ ВЫДАЧИ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-ink-800 mt-16 pt-10" data-delay="150">
+      <div><div class="font-display font-extrabold text-3xl lg:text-4xl text-ember"><span class="count" data-to="1400" data-suffix="+">0</span></div><p class="font-mono text-[11px] uppercase tracking-widest text-ink-400 mt-2">автомобилей защищено</p></div>
+      <div><div class="font-display font-extrabold text-3xl lg:text-4xl text-ember"><span class="count" data-to="7">0</span></div><p class="font-mono text-[11px] uppercase tracking-widest text-ink-400 mt-2">лет студии в Москве</p></div>
+      <div><div class="font-display font-extrabold text-3xl lg:text-4xl text-ember"><span class="count" data-to="12000">0</span></div><p class="font-mono text-[11px] uppercase tracking-widest text-ink-400 mt-2">м² плёнки оклеено</p></div>
+      <div><div class="font-display font-extrabold text-3xl lg:text-4xl text-ember"><span class="count" data-to="98" data-suffix="%">0</span></div><p class="font-mono text-[11px] uppercase tracking-widest text-ink-400 mt-2">клиентов по рекомендации</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section id="calc" class="relative py-24 lg:py-32">
+  <div class="absolute top-20 right-0 w-[560px] h-[500px] pointer-events-none" style="background:radial-gradient(circle at 80% 20%,rgba(249,115,22,.07),transparent 65%)" aria-hidden="true"></div>
+  <div class="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="font-mono text-[11px] text-ember tracking-[0.3em] uppercase flex items-center gap-3"><span class="h-[2px] w-8 bg-gradient-to-r from-ember to-blaze"></span>[ 03 // КАЛЬКУЛЯТОР ]</p>
+        <h2 class="font-display font-extrabold uppercase text-[clamp(1.6rem,3.2vw,2.6rem)] leading-tight mt-4">Соберите свой <span class="grad-text">пакет</span></h2>
+      </div>
+      <p class="max-w-md text-sm text-ink-400 leading-relaxed lg:text-right">Цены честные и финальные: после осмотра подтверждаем расчёт или снижаем его. Скидка за пакет применяется автоматически.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_400px] gap-8 items-start">
+      <!-- controls -->
+      <div class="reveal bg-ink-900 border border-ink-700 p-6 sm:p-8">
+        <!-- class -->
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.25em] text-ink-400 uppercase mb-5"><span class="text-ember">01</span> — Класс автомобиля</p>
+          <div id="classWrap" class="grid sm:grid-cols-3 gap-3" role="group" aria-label="Класс автомобиля">
+            <button type="button" class="class-card selected" data-class="sedan" aria-pressed="true">
+              <span class="sel-badge"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <svg viewBox="0 0 120 48" class="w-24 flex-none" aria-hidden="true">
+                <path class="car-sil" d="M8 40 L10 32 Q12 28 22 27 L38 25 Q47 15 62 14 L72 14 Q84 15 92 24 L104 27 Q111 29 112 33 L112 40 L101 40 A9 9 0 0 0 83 40 L39 40 A9 9 0 0 0 21 40 Z" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M42 25 Q50 17 62 16 L64 16 L64 24 Z M68 16 L72 16 Q82 17 89 24 L68 24 Z" fill="#0A0A0A"/>
+                <circle class="car-sil-w" cx="30" cy="40" r="6.5" fill="#0A0A0A" stroke-width="2"/><circle class="car-sil-w" cx="92" cy="40" r="6.5" fill="#0A0A0A" stroke-width="2"/>
+                <line x1="8" y1="47" x2="112" y2="47" stroke="#262626"/>
+              </svg>
+              <span><span class="font-display font-bold text-sm uppercase block">Седан</span><span class="text-[11px] text-ink-500 block mt-1">до 4,9 м • низкий кузов</span><span class="font-mono text-[10px] text-ember block mt-1.5">×1,0</span></span>
+            </button>
+            <button type="button" class="class-card" data-class="crossover" aria-pressed="false">
+              <span class="sel-badge"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <svg viewBox="0 0 120 48" class="w-24 flex-none" aria-hidden="true">
+                <path class="car-sil" d="M8 38 L10 29 Q12 25 22 24 L36 22 Q45 11 60 10 L74 10 Q86 11 94 21 L104 24 Q111 26 112 31 L112 38 L102 38 A10 10 0 0 0 82 38 L40 38 A10 10 0 0 0 20 38 Z" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M40 22 Q48 13 60 12 L63 12 L63 21 Z M67 12 L73 12 Q84 13 90 21 L67 21 Z" fill="#0A0A0A"/>
+                <line x1="46" y1="8" x2="78" y2="8" class="car-sil-w" stroke-width="2"/>
+                <circle class="car-sil-w" cx="30" cy="38" r="7.5" fill="#0A0A0A" stroke-width="2"/><circle class="car-sil-w" cx="92" cy="38" r="7.5" fill="#0A0A0A" stroke-width="2"/>
+                <line x1="8" y1="47" x2="112" y2="47" stroke="#262626"/>
+              </svg>
+              <span><span class="font-display font-bold text-sm uppercase block">Кроссовер</span><span class="text-[11px] text-ink-500 block mt-1">до 4,8 м • высокий кузов</span><span class="font-mono text-[10px] text-ember block mt-1.5">×1,18</span></span>
+            </button>
+            <button type="button" class="class-card" data-class="suv" aria-pressed="false">
+              <span class="sel-badge"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <svg viewBox="0 0 120 48" class="w-24 flex-none" aria-hidden="true">
+                <path class="car-sil" d="M8 38 L9 26 Q10 22 16 21 L24 20 L28 9 Q29 7 32 7 L92 7 Q95 7 96 9 L100 20 L108 22 Q112 24 112 29 L112 38 L102 38 A10 10 0 0 0 82 38 L40 38 A10 10 0 0 0 20 38 Z" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M32 9 L60 9 L60 19 L28 19 Z M64 9 L90 9 L94 19 L64 19 Z" fill="#0A0A0A"/>
+                <circle class="car-sil-w" cx="30" cy="38" r="7.5" fill="#0A0A0A" stroke-width="2"/><circle class="car-sil-w" cx="92" cy="38" r="7.5" fill="#0A0A0A" stroke-width="2"/>
+                <line x1="8" y1="47" x2="112" y2="47" stroke="#262626"/>
+              </svg>
+              <span><span class="font-display font-bold text-sm uppercase block">Внедорожник</span><span class="text-[11px] text-ink-500 block mt-1">от 4,8 м • большой кузов</span><span class="font-mono text-[10px] text-ember block mt-1.5">×1,36</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- services -->
+        <div class="border-t border-ink-800 mt-8 pt-8">
+          <p class="font-mono text-[11px] tracking-[0.25em] text-ink-400 uppercase mb-5"><span class="text-ember">02</span> — Услуги <span class="text-ink-600 normal-case tracking-normal">• от 2 услуг скидка 10%, от 3 — 15%</span></p>
+          <div id="svcWrap" class="space-y-3">
+            <label class="svc-row selected" data-svc="film">
+              <input type="checkbox" class="sr-only" data-svc-input="film" checked>
+              <span class="tickbox"><svg viewBox="0 0 24 24" class="w-3 h-3 text-black" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="flex-1 min-w-0"><span class="font-semibold text-sm block">Оклейка зон риска</span><span class="text-[11px] text-ink-500 block mt-0.5">Полиуретан 200 мкм • капот, бампер, крылья</span></span>
+              <span class="text-right flex-none"><span class="svc-price font-mono text-sm text-ink-100 block">55 000 ₽</span><span class="text-[10px] text-ink-500 block mt-0.5">2 дня</span></span>
+            </label>
+            <label class="svc-row" data-svc="ceramic">
+              <input type="checkbox" class="sr-only" data-svc-input="ceramic">
+              <span class="tickbox"><svg viewBox="0 0 24 24" class="w-3 h-3 text-black" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="flex-1 min-w-0"><span class="font-semibold text-sm block">Полировка и керамика</span><span class="text-[11px] text-ink-500 block mt-0.5">2 шага полировки + керамика 9H в 2 слоя</span></span>
+              <span class="text-right flex-none"><span class="svc-price font-mono text-sm text-ink-100 block">35 000 ₽</span><span class="text-[10px] text-ink-500 block mt-0.5">2 дня</span></span>
+            </label>
+            <label class="svc-row" data-svc="clean">
+              <input type="checkbox" class="sr-only" data-svc-input="clean">
+              <span class="tickbox"><svg viewBox="0 0 24 24" class="w-3 h-3 text-black" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="flex-1 min-w-0"><span class="font-semibold text-sm block">Химчистка салона</span><span class="text-[11px] text-ink-500 block mt-0.5">Полная разборная • озонирование</span></span>
+              <span class="text-right flex-none"><span class="svc-price font-mono text-sm text-ink-100 block">12 000 ₽</span><span class="text-[10px] text-ink-500 block mt-0.5">1 день</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- options -->
+        <div class="border-t border-ink-800 mt-8 pt-8">
+          <p class="font-mono text-[11px] tracking-[0.25em] text-ink-400 uppercase mb-5"><span class="text-ember">03</span> — Опции</p>
+          <div id="optWrap" class="flex flex-wrap gap-3">
+            <button type="button" class="opt-chip" data-opt="mat" aria-pressed="false">
+              <span class="oc-ic"><svg viewBox="0 0 24 24" class="ic-plus w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" class="ic-check w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="leading-tight"><span class="text-[13px] font-semibold block">Матовая плёнка</span><span class="opt-price font-mono text-[10px] text-ink-500 block mt-0.5">+8 250 ₽</span></span>
+            </button>
+            <button type="button" class="opt-chip" data-opt="antichrome" aria-pressed="false">
+              <span class="oc-ic"><svg viewBox="0 0 24 24" class="ic-plus w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" class="ic-check w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="leading-tight"><span class="text-[13px] font-semibold block">Антихром-пакет</span><span class="opt-price font-mono text-[10px] text-ink-500 block mt-0.5">+12 000 ₽</span></span>
+            </button>
+            <button type="button" class="opt-chip" data-opt="wheels" aria-pressed="false">
+              <span class="oc-ic"><svg viewBox="0 0 24 24" class="ic-plus w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" class="ic-check w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="leading-tight"><span class="text-[13px] font-semibold block">Керамика на диски</span><span class="opt-price font-mono text-[10px] text-ink-500 block mt-0.5">+8 000 ₽</span></span>
+            </button>
+            <button type="button" class="opt-chip" data-opt="tint" aria-pressed="false">
+              <span class="oc-ic"><svg viewBox="0 0 24 24" class="ic-plus w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" class="ic-check w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>
+              <span class="leading-tight"><span class="text-[13px] font-semibold block">Тонировка задней полусферы</span><span class="opt-price font-mono text-[10px] text-ink-500 block mt-0.5">+6 000 ₽</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- summary -->
+      <div class="reveal lg:sticky lg:top-24" data-delay="150">
+        <div class="relative bg-gradient-to-b from-ink-850 to-[#131518] border border-ember/40 shadow-card overflow-hidden">
+          <span class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-ember via-blaze to-gold" aria-hidden="true"></span>
+          <div class="flex items-center justify-between px-6 pt-6">
+            <h3 class="font-display font-bold text-sm uppercase tracking-wide">Ваш расчёт</h3>
+            <span class="flex items-center gap-2 font-mono text-[10px] text-mint"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="p-6">
+            <div id="sumRows" aria-live="polite"></div>
+            <div id="sumEmpty" class="hidden border border-dashed border-ink-600 text-ink-500 text-sm p-5 text-center">Пакет пуст — выберите услуги, цена появится мгновенно.</div>
+            <div id="discountRow" class="sum-row sum-discount hidden">
+              <span class="sum-name">Пакетная скидка <span id="discPct">10%</span></span><span class="sum-dots"></span><span class="sum-price" id="discVal">−0 ₽</span>
+            </div>
+            <div id="sumHint" data-tone="info" class="mt-4">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 flex-none mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+              <span id="hintText">Добавьте вторую услугу — получите скидку 10% на весь пакет.</span>
+            </div>
+            <div class="mt-6 pt-5 border-t border-ink-700">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-ink-500"><span>Итого</span><span>по договору</span></div>
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-ember mt-2 leading-none"><span id="totalVal">0</span><span class="text-xl text-ink-400 font-bold"> ₽</span></div>
+              <p class="font-mono text-xs text-ink-400 mt-3 flex items-center gap-2">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Срок работ: <span id="daysVal" class="text-ink-200">≈ 2 дня</span>
+              </p>
+            </div>
+            <button type="button" id="calcBook" data-book="calc" class="cut w-full mt-6 bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-sm tracking-wider py-4 flex items-center justify-center gap-2.5 transition-all shadow-glow hover:-translate-y-0.5">
+              Записаться с этим расчётом
+              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" id="resetCalc" class="w-full mt-3 font-mono text-xs text-ink-500 hover:text-ember transition-colors py-2 underline underline-offset-4 decoration-ink-700">Сбросить расчёт</button>
+            <p class="mt-3 text-[11px] text-ink-500 leading-relaxed">Точная цена — после бесплатного осмотра. Зафиксируем её в договоре до начала работ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="pb-24 lg:pb-32">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="reveal cut-lg relative overflow-hidden bg-gradient-to-r from-ember-600 via-ember to-gold p-8 sm:p-12 lg:p-14">
+      <div class="stripes absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div>
+          <h2 class="font-display font-black uppercase text-black text-[clamp(1.5rem,3.4vw,2.6rem)] leading-tight">Кузов один.<br>Защитите его сейчас.</h2>
+          <p class="text-black/70 font-semibold mt-4 max-w-lg text-sm sm:text-base leading-relaxed">На этой неделе свободно 3 бокса. Запишитесь на бесплатный осмотр — покажем образцы плёнки прямо на вашей машине.</p>
+        </div>
+        <div class="flex flex-col gap-3 flex-none">
+          <button type="button" data-book class="cut bg-ink-950 hover:bg-ink-800 text-ink-100 font-extrabold uppercase text-sm tracking-wider px-9 py-4 transition-colors flex items-center justify-center gap-2.5">
+            Записаться на осмотр
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a href="tel:+74951207799" class="cut border-2 border-black/60 hover:bg-black/10 text-black font-mono font-bold text-sm px-9 py-3.5 transition-colors flex items-center justify-center gap-2.5">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            +7 (495) 120-77-99
+          </a>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-black/60 uppercase text-center">Ответим за 15 минут</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="kontakty" class="bg-[#0C0C0C] border-t border-ink-800 pt-16 pb-8">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href="#top" class="flex items-center gap-3" aria-label="BLACK LINE — наверх">
+          <svg viewBox="0 0 32 32" class="w-9 h-9 flex-none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="#101010" stroke="#2A2A2A"/><path d="M6 26 L26 6" stroke="#F97316" stroke-width="4"/><path d="M14 28 L28 14" stroke="#EDEDED" stroke-width="2" opacity=".9"/><path d="M4 18 L18 4" stroke="#525252" stroke-width="2"/></svg>
+          <span class="font-display font-extrabold text-lg">BLACK<span class="text-ember">LINE</span></span>
+        </a>
+        <p class="text-sm text-ink-400 leading-relaxed mt-5 max-w-xs">Детейлинг-студия полного цикла: оклейка полиуретаном, керамика, полировка, химчистка. Работаем в Москве с 2019 года.</p>
+        <div class="flex gap-3 mt-6">
+          <a href="https://t.me/blackline_pro" target="_blank" rel="noopener" class="cut-sm w-10 h-10 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" class="w-4.5 h-4.5 w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 3.5L2.8 10.8c-.8.3-.8 1.4.1 1.7L7.5 14l1.5 5.5c.2.8 1.2 1 1.7.4l2.3-2.6 4.5 3c.7.5 1.7.1 1.9-.8L22 4.6c.2-.8-.1-1.3-.5-1.1z"/><path d="M7.5 14L18 6"/></svg>
+          </a>
+          <a href="https://wa.me/74951207799" target="_blank" rel="noopener" class="cut-sm w-10 h-10 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c-5 0-9 4-9 9 0 1.6.4 3.1 1.2 4.4L3 21l4.7-1.2C9 20.6 10.5 21 12 21c5 0 9-4 9-9s-4-9-9-9z"/><path d="M8.5 9c0-.5.5-1 1-1l1 .5-.5 1.5c.8 1.5 2.5 3 4 3.8l1.5-.5.5 1c0 .5-.5 1-1 1-3.5 0-6.5-3-6.5-6.3z"/></svg>
+          </a>
+          <a href="https://vk.com/blackline.pro" target="_blank" rel="noopener" class="cut-sm w-10 h-10 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center font-mono font-bold text-[11px]" aria-label="ВКонтакте">VK</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h4 class="font-mono text-xs uppercase tracking-[0.25em] text-ink-500 mb-5">Навигация</h4>
+        <nav class="flex flex-col gap-3 text-sm" aria-label="Навигация в подвале">
+          <a href="#uslugi" class="text-ink-300 hover:text-ember transition-colors">Услуги</a>
+          <a href="#etapy" class="text-ink-300 hover:text-ember transition-colors">Этапы работы</a>
+          <a href="#calc" class="text-ink-300 hover:text-ember transition-colors">Калькулятор</a>
+          <button type="button" data-book class="text-left text-ember hover:text-ember-400 font-semibold transition-colors">Записаться →</button>
+        </nav>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.25em] text-ink-500 mb-5">Контакты</h4>
+        <ul class="space-y-4 text-sm">
+          <li class="flex gap-3"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11.5C5 5.6 8.1 3 12 3s7 2.6 7 6.5C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="text-ink-300">Москва, Дербеневская наб., 7с22<br><span class="text-ink-500 text-xs">м. Павелецкая • въезд с набережной</span></span></li>
+          <li class="flex gap-3"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+74951207799" class="text-ink-100 font-semibold hover:text-ember transition-colors font-mono">+7 (495) 120-77-99</a></li>
+          <li class="flex gap-3"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:studio@blackline.pro" class="text-ink-300 hover:text-ember transition-colors font-mono text-[13px]">studio@blackline.pro</a></li>
+          <li class="flex gap-3"><svg viewBox="0 0 24 24" class="w-4 h-4 mt-0.5 flex-none text-ember" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="text-ink-300">Ежедневно 10:00–22:00<br><span class="text-ink-500 text-xs">приём авто по записи</span></span></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.25em] text-ink-500 mb-5">Как добраться</h4>
+        <svg viewBox="0 0 260 170" class="w-full h-auto border border-ink-700" role="img" aria-label="Схема проезда: Дербеневская набережная, 7с22">
+          <rect width="260" height="170" fill="#101010"/>
+          <g fill="#151515"><rect x="46" y="8" width="38" height="26"/><rect x="96" y="46" width="48" height="33"/><rect x="156" y="8" width="48" height="26"/><rect x="12" y="92" width="32" height="22"/><rect x="212" y="46" width="36" height="33"/></g>
+          <path d="M0 150 C60 135 120 158 180 142 C220 132 240 142 260 134 L260 170 L0 170 Z" fill="#12202E" stroke="#1E3A5F" stroke-width="1.5"/>
+          <g stroke="#262626" stroke-width="5"><line x1="40" y1="0" x2="40" y2="146"/><line x1="90" y1="0" x2="90" y2="150"/><line x1="150" y1="0" x2="150" y2="150"/><line x1="210" y1="0" x2="210" y2="140"/><line x1="0" y1="40" x2="260" y2="40"/><line x1="0" y1="85" x2="260" y2="85"/><line x1="0" y1="120" x2="260" y2="120"/></g>
+          <g stroke="#1F1F1F" stroke-width="2"><line x1="0" y1="12" x2="260" y2="12"/><line x1="120" y1="0" x2="120" y2="150"/></g>
+          <circle cx="60" cy="120" r="7" fill="#EF4444"/><text x="60" y="123.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" font-weight="700" fill="#fff">М</text>
+          <circle class="map-ping" cx="150" cy="85" r="10" fill="none" stroke="#F97316" stroke-width="1.5"/>
+          <circle cx="150" cy="85" r="5" fill="#F97316" stroke="#0A0A0A" stroke-width="2"/>
+          <rect x="108" y="58" width="84" height="16" fill="#0A0A0A" stroke="rgba(249,115,22,.5)"/>
+          <text x="150" y="69" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="2" fill="#FDBA74">BLACK LINE</text>
+          <text x="238" y="164" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="7" fill="#38BDF8" opacity=".7">МОСКВА-РЕКА</text>
+        </svg>
+        <p class="font-mono text-[10px] text-ink-500 mt-2.5 leading-relaxed">55.7102° N, 37.6353° E • 5 мин пешком от м. Павелецкая. Парковка для клиентов — у въезда.</p>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800 mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-ink-500">© 2026 BLACK LINE — детейлинг и оклейка. Все права защищены.</p>
+      <p class="hidden md:block font-mono text-[10px] tracking-[0.25em] text-ink-600 uppercase">Договор <span class="text-ember">//</span> Чек <span class="text-ember">//</span> Фотоотчёт</p>
+      <button type="button" id="toTop" class="w-10 h-10 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center" aria-label="Наверх">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MOBILE CALC BAR ================= -->
+<div id="mobileBar" class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-ink-900/95 backdrop-blur border-t border-ember/30">
+  <div class="flex items-center justify-between gap-4 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+    <div class="min-w-0">
+      <p class="font-mono text-[9px] tracking-[0.2em] text-ink-500 uppercase truncate">Ваш расчёт • <span id="mCount">1 позиция</span></p>
+      <p class="font-display font-bold text-lg text-ember leading-tight"><span id="mTotal">0</span> ₽</p>
+    </div>
+    <button type="button" id="mBook" data-book="calc" class="cut-sm flex-none bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-xs tracking-wider px-5 py-3.5 transition-colors">Записаться</button>
+  </div>
+</div>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div id="bookingModal" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div id="modalScrim" class="modal-scrim absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+  <div id="modalPanel" class="modal-panel relative w-full max-w-lg bg-ink-900 border border-ember/40 shadow-card max-h-[88vh] overflow-y-auto cut">
+    <span class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-ember via-blaze to-gold" aria-hidden="true"></span>
+    <button type="button" id="modalClose" class="absolute top-4 right-4 w-10 h-10 border border-ink-600 hover:border-ember text-ink-300 hover:text-ember transition-colors flex items-center justify-center z-10" aria-label="Закрыть окно">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div id="formView" class="p-7 sm:p-9">
+      <p class="font-mono text-[10px] tracking-[0.3em] text-ember uppercase">[ ЗАЯВКА // BLACK LINE ]</p>
+      <h3 id="modalTitle" class="font-display font-extrabold uppercase text-xl mt-3">Запись на осмотр</h3>
+      <p class="text-sm text-ink-400 mt-2 leading-relaxed">Оставьте контакты — перезвоним в течение 15 минут в рабочее время и подберём удобное окно.</p>
+
+      <form id="bookForm" class="mt-7 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fName" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400 block mb-2">Имя *</label>
+            <input id="fName" type="text" class="field" placeholder="Как к вам обращаться" autocomplete="name">
+            <p id="errName" class="hidden text-blaze text-xs mt-1.5">Укажите имя — минимум 2 буквы.</p>
+          </div>
+          <div>
+            <label for="fPhone" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400 block mb-2">Телефон *</label>
+            <input id="fPhone" type="tel" class="field font-mono" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+            <p id="errPhone" class="hidden text-blaze text-xs mt-1.5">Введите номер полностью: +7 (XXX) XXX-XX-XX.</p>
+          </div>
+        </div>
+        <div>
+          <label for="fCar" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400 block mb-2">Автомобиль</label>
+          <input id="fCar" type="text" class="field" placeholder="Например, BMW X5 G05">
+        </div>
+        <div>
+          <label for="fService" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400 block mb-2">Услуга</label>
+          <select id="fService" class="field">
+            <option value="consult">Консультация и бесплатный осмотр</option>
+            <option value="film">Оклейка зон риска</option>
+            <option value="ceramic">Полировка и керамика</option>
+            <option value="clean">Химчистка салона</option>
+            <option value="complex">Комплексный пакет — расчёт из калькулятора</option>
+          </select>
+        </div>
+        <div>
+          <label for="fComment" class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400 block mb-2">Комментарий</label>
+          <textarea id="fComment" rows="3" class="field resize-none" placeholder="Пожелания, состояние кузова, удобное время…"></textarea>
+        </div>
+        <button type="submit" id="submitBtn" class="cut w-full bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-sm tracking-wider py-4 flex items-center justify-center gap-3 transition-colors shadow-glow">
+          <span id="submitSpin" class="spinner hidden" aria-hidden="true"></span>
+          <span id="submitLabel">Отправить заявку</span>
+        </button>
+        <p class="text-[11px] text-ink-500 leading-relaxed">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Никакого спама — только звонок по заявке.</p>
+      </form>
+    </div>
+
+    <div id="successView" class="hidden p-7 sm:p-9 text-center">
+      <svg id="okCheck" viewBox="0 0 64 64" class="w-20 h-20 mx-auto mt-2" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#4ADE80" stroke-width="2.5"/>
+        <path d="M20 33l8 8 17-17" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3 class="font-display font-extrabold uppercase text-xl mt-6">Заявка принята</h3>
+      <p id="okLine" class="text-sm text-ink-300 mt-3 leading-relaxed">Мы перезвоним в течение 15 минут.</p>
+      <div id="okRecap" class="mt-6 bg-ink-850 border border-ink-700 px-5 py-3 text-left"></div>
+      <button type="button" id="okClose" class="cut w-full mt-7 bg-ember hover:bg-ember-400 text-black font-extrabold uppercase text-sm tracking-wider py-4 transition-colors">Понятно, жду звонка</button>
+      <p class="font-mono text-[10px] tracking-[0.25em] text-ink-500 uppercase mt-4">Срочно? <a href="tel:+74951207799" class="text-ember hover:text-ember-400">+7 (495) 120-77-99</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
+
+/* ---------- data ---------- */
+const CLASSES = { sedan:{label:'Седан'}, crossover:{label:'Кроссовер'}, suv:{label:'Внедорожник'} };
+const SERVICES = {
+  film:    { label:'Оклейка зон риска',    prices:{sedan:55000, crossover:65000, suv:75000}, days:2 },
+  ceramic: { label:'Полировка и керамика', prices:{sedan:35000, crossover:42000, suv:48000}, days:2 },
+  clean:   { label:'Химчистка салона',     prices:{sedan:12000, crossover:15000, suv:18000}, days:1 }
+};
+const OPTIONS = {
+  mat:        { label:'Матовая плёнка (+15%)',       days:0,   requires:'film' },
+  antichrome: { label:'Антихром-пакет',              prices:{sedan:12000, crossover:14000, suv:16000}, days:.5 },
+  wheels:     { label:'Керамика на диски',           prices:{sedan:8000,  crossover:8000,  suv:9000},  days:.5 },
+  tint:       { label:'Тонировка задней полусферы',  prices:{sedan:6000,  crossover:7000,  suv:8000},  days:.5 }
+};
+const SVC_ORDER = ['film','ceramic','clean'];
+const OPT_ORDER = ['mat','antichrome','wheels','tint'];
+const state = { cls:'sedan', services:new Set(['film']), options:new Set() };
+const optPrice = (k,c) => k==='mat' ? Math.round(SERVICES.film.prices[c]*0.15) : OPTIONS[k].prices[c];
+
+function calc(){
+  const items=[]; let days=0;
+  SVC_ORDER.forEach(k=>{ if(state.services.has(k)){ const s=SERVICES[k]; items.push({label:s.label, price:s.prices[state.cls]}); days+=s.days; }});
+  OPT_ORDER.forEach(k=>{ if(state.options.has(k)){ const o=OPTIONS[k];
+    if(o.requires && !state.services.has(o.requires)) return;
+    items.push({label:o.label, price:optPrice(k,state.cls)}); days+=o.days;
+  }});
+  const subtotal = items.reduce((a,i)=>a+i.price,0);
+  const n = state.services.size;
+  const rate = n>=3 ? 0.15 : n===2 ? 0.10 : 0;
+  const disc = Math.round(subtotal*rate);
+  return { items, subtotal, rate, disc, total:subtotal-disc, days, count:n };
+}
+function daysLabel(n){
+  if(n<=0) return '—';
+  const frac = n%1!==0;
+  const s = frac ? n.toFixed(1).replace('.',',') : String(n);
+  let w='дня';
+  if(!frac){ const m10=n%10, m100=n%100;
+    if(m10===1 && m100!==11) w='день';
+    else if(m10>=2 && m10<=4 && (m100<12||m100>14)) w='дня';
+    else w='дней';
+  }
+  return '≈ '+s+' '+w;
+}
+function pluralPos(n){
+  const m10=n%10, m100=n%100;
+  if(m10===1 && m100!==11) return n+' позиция';
+  if(m10>=2 && m10<=4 && (m100<12||m100>14)) return n+' позиции';
+  return n+' позиций';
+}
+
+/* ---------- render ---------- */
+const totalVal=$('#totalVal'), mTotal=$('#mTotal'), mCount=$('#mCount'),
+      sumRows=$('#sumRows'), sumEmpty=$('#sumEmpty'), discRow=$('#discountRow'),
+      discPct=$('#discPct'), discVal=$('#discountVal'), hint=$('#sumHint'),
+      hintText=$('#hintText'), daysVal=$('#daysVal'), calcBook=$('#calcBook'), mBook=$('#mBook');
+let shownTotal=0, totalRaf=0;
+function setTotal(v){
+  cancelAnimationFrame(totalRaf);
+  if(reduced){ shownTotal=v; totalVal.textContent=fmt(v); mTotal.textContent=fmt(v); return; }
+  const from=shownTotal, d=v-from, t0=performance.now();
+  const step=t=>{ const p=Math.min(1,(t-t0)/520), e=1-Math.pow(1-p,3);
+    shownTotal=Math.round(from+d*e);
+    totalVal.textContent=fmt(shownTotal); mTotal.textContent=fmt(shownTotal);
+    if(p<1) totalRaf=requestAnimationFrame(step);
+  };
+  totalRaf=requestAnimationFrame(step);
+}
+const HINTS = {
+  0:['warn','Выберите хотя бы одну услугу — цена пересчитается мгновенно.'],
+  1:['info','Добавьте вторую услугу — получите скидку 10% на весь пакет.'],
+  2:['ok','Скидка 10% активна. Третья услуга поднимет её до 15%.'],
+  3:['ok','Максимальная скидка 15% применена. Серьёзный пакет защиты.']
+};
+function render(){
+  const r=calc();
+  $$('.class-card').forEach(b=>{ const on=b.dataset.class===state.cls;
+    b.classList.toggle('selected',on); b.setAttribute('aria-pressed',on); });
+  SVC_ORDER.forEach(k=>{
+    const row=$(`.svc-row[data-svc="${k}"]`), on=state.services.has(k);
+    row.classList.toggle('selected',on);
+    row.querySelector('input').checked=on;
+    row.querySelector('.svc-price').textContent=fmt(SERVICES[k].prices[state.cls])+' ₽';
+  });
+  OPT_ORDER.forEach(k=>{
+    const chip=$(`.opt-chip[data-opt="${k}"]`), o=OPTIONS[k];
+    const locked=!!(o.requires && !state.services.has(o.requires));
+    if(locked) state.options.delete(k);
+    chip.classList.toggle('locked',locked);
+    chip.setAttribute('aria-disabled',locked);
+    const on=state.options.has(k);
+    chip.classList.toggle('active',on);
+    chip.setAttribute('aria-pressed',on);
+    chip.querySelector('.opt-price').textContent = locked ? 'доступно с оклейкой' : '+'+fmt(optPrice(k,state.cls))+' ₽';
+  });
+  if(r.items.length){
+    sumEmpty.classList.add('hidden');
+    sumRows.innerHTML = r.items.map(i=>`<div class="sum-row"><span class="sum-name">${i.label}</span><span class="sum-dots"></span><span class="sum-price">${fmt(i.price)} ₽</span></div>`).join('');
+  } else { sumEmpty.classList.remove('hidden'); sumRows.innerHTML=''; }
+  discRow.classList.toggle('hidden', r.disc<=0);
+  discPct.textContent=Math.round(r.rate*100)+'%';
+  discVal.textContent='−'+fmt(r.disc)+' ₽';
+  const h=HINTS[Math.min(r.count,3)];
+  hint.dataset.tone=h[0]; hintText.textContent=h[1];
+  setTotal(r.total);
+  daysVal.textContent=daysLabel(r.days);
+  const empty=r.total<=0;
+  calcBook.disabled=empty; mBook.disabled=empty;
+  mCount.textContent=pluralPos(r.items.length);
+  $$('[data-add]').forEach(btn=>{ const added=state.services.has(btn.dataset.add);
+    btn.classList.toggle('added',added);
+    btn.querySelector('.add-label').textContent = added ? 'В расчёте' : 'В калькулятор';
+  });
+  return r;
+}
+function flashPrices(){
+  $$('.svc-price').forEach(el=>{ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+}
+
+/* ---------- toasts ---------- */
+const ICON_OK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>';
+const ICON_WARN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>';
+function toast(msg, tone='ok'){
+  const wrap=$('#toasts');
+  if(wrap.children.length>=3) wrap.firstChild.remove();
+  const t=document.createElement('div'); t.className='toast toast-'+tone;
+  const ic=document.createElement('span'); ic.className='toast-ic';
+  ic.innerHTML = tone==='warn' ? ICON_WARN : ICON_OK;
+  const tx=document.createElement('span'); tx.textContent=msg;
+  t.append(ic,tx); wrap.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('in'));
+  setTimeout(()=>{ t.classList.remove('in'); t.classList.add('out'); setTimeout(()=>t.remove(),350); },2600);
+}
+
+/* ---------- scroll lock ---------- */
+const header=$('#siteHeader');
+function lockScroll(){
+  const w=innerWidth-document.documentElement.clientWidth;
+  document.body.style.overflow='hidden';
+  document.body.style.paddingRight=w+'px';
+  header.style.paddingRight=w+'px';
+}
+function unlockScroll(){
+  document.body.style.overflow='';
+  document.body.style.paddingRight='';
+  header.style.paddingRight='';
+}
+
+/* ---------- mobile bar ---------- */
+const bar=$('#mobileBar');
+let calcInView=false, modalOpen=false, menuOpen=false;
+function updateBar(){ bar.classList.toggle('show', calcInView && !modalOpen && !menuOpen); }
+
+/* ---------- mobile menu ---------- */
+const menu=$('#mobileMenu'), burger=$('#burgerBtn');
+function openMenu(){
+  menuOpen=true; menu.hidden=false;
+  requestAnimationFrame(()=>menu.classList.add('open'));
+  burger.setAttribute('aria-expanded','true');
+  lockScroll(); updateBar();
+}
+function closeMenu(){
+  if(!menuOpen) return;
+  menuOpen=false; menu.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+  unlockScroll(); updateBar();
+  setTimeout(()=>{ menu.hidden=true; },350);
+}
+burger.addEventListener('click',()=> menuOpen ? closeMenu() : openMenu());
+$('#menuClose').addEventListener('click', closeMenu);
+$$('.m-link').forEach(a=>a.addEventListener('click', closeMenu));
+
+/* ---------- booking modal ---------- */
+const modal=$('#bookingModal'), panel=$('#modalPanel'),
+      formView=$('#formView'), okView=$('#successView'), form=$('#bookForm'),
+      fName=$('#fName'), fPhone=$('#fPhone'), fCar=$('#fCar'),
+      fService=$('#fService'), fComment=$('#fComment'),
+      submitBtn=$('#submitBtn'), spin=$('#submitSpin'), subLabel=$('#submitLabel');
+let bookingDone=false, submitting=false, submitTimer=0, lastFocus=null, bookingCtx=null;
+
+function summaryText(r){
+  const parts=r.items.map(i=>i.label).join(' + ');
+  return `Расчёт с сайта: ${CLASSES[state.cls].label} • ${parts} • Итого ${fmt(r.total)} ₽${r.disc?` (скидка ${Math.round(r.rate*100)}%)`:''} • Срок ${daysLabel(r.days)}`;
+}
+function openBooking(mode){
+  if(menuOpen) closeMenu();
+  bookingCtx=null;
+  if(mode==='calc'){
+    const r=calc(); if(r.total<=0) return;
+    bookingCtx={ total:r.total, disc:r.disc, rate:r.rate, days:r.days, cls:CLASSES[state.cls].label };
+    fService.value='complex'; fComment.value=summaryText(r);
+  } else if(SERVICES[mode]){ fService.value=mode; fComment.value=''; }
+  else { fService.value='consult'; fComment.value=''; }
+  lastFocus=document.activeElement;
+  modalOpen=true; modal.hidden=false;
+  modal.setAttribute('aria-hidden','false');
+  lockScroll(); updateBar();
+  requestAnimationFrame(()=>modal.classList.add('open'));
+  setTimeout(()=>fName.focus(),320);
+}
+function resetSubmit(){ submitBtn.disabled=false; spin.classList.add('hidden'); subLabel.textContent='Отправить заявку'; }
+function closeBooking(){
+  if(!modalOpen) return;
+  modalOpen=false; clearTimeout(submitTimer); submitting=false; resetSubmit();
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  unlockScroll(); updateBar();
+  setTimeout(()=>{
+    modal.hidden=true;
+    if(bookingDone){
+      bookingDone=false;
+      okView.classList.add('hidden'); formView.classList.remove('hidden');
+      form.reset(); clearErrs(); $('#okCheck').classList.remove('play');
+    }
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  },320);
+}
+$('#modalClose').addEventListener('click', closeBooking);
+$('#okClose').addEventListener('click', closeBooking);
+$('#modalScrim').addEventListener('click', closeBooking);
+modal.addEventListener('keydown', e=>{
+  if(e.key!=='Tab') return;
+  const f=Array.from(panel.querySelectorAll('button,input,select,textarea,a[href]')).filter(el=>!el.disabled && el.offsetParent!==null);
+  if(!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
+
+/* validation + mask */
+function setErr(input,err,bad){ input.classList.toggle('err',bad); err.classList.toggle('hidden',!bad); }
+function clearErrs(){ setErr(fName,$('#errName'),false); setErr(fPhone,$('#errPhone'),false); }
+fName.addEventListener('input',()=>setErr(fName,$('#errName'),false));
+fPhone.addEventListener('input',()=>{
+  setErr(fPhone,$('#errPhone'),false);
+  let d=fPhone.value.replace(/\D/g,'');
+  if(!d){ fPhone.value=''; return; }
+  if(d[0]==='8') d='7'+d.slice(1);
+  if(d[0]!=='7') d='7'+d;
+  d=d.slice(0,11);
+  let out='+7';
+  if(d.length>1) out+=' ('+d.slice(1,4);
+  if(d.length>=5) out+=') '+d.slice(4,7);
+  if(d.length>=8) out+='-'+d.slice(7,9);
+  if(d.length>=10) out+='-'+d.slice(9,11);
+  fPhone.value=out;
+  const L=out.length; fPhone.setSelectionRange(L,L);
+});
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  if(submitting) return;
+  const nameOk=fName.value.trim().length>=2;
+  const phoneOk=fPhone.value.replace(/\D/g,'').length===11;
+  setErr(fName,$('#errName'),!nameOk);
+  setErr(fPhone,$('#errPhone'),!phoneOk);
+  if(!nameOk || !phoneOk){
+    panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+    (nameOk?fPhone:fName).focus();
+    return;
+  }
+  submitting=true; submitBtn.disabled=true;
+  spin.classList.remove('hidden'); subLabel.textContent='Отправляем…';
+  submitTimer=setTimeout(()=>{
+    submitting=false; resetSubmit(); bookingDone=true;
+    $('#okLine').textContent=`${fName.value.trim()}, мы перезвоним на ${fPhone.value} в течение 15 минут в рабочее время.`;
+    const rows=[['Услуга', fService.selectedOptions[0].textContent]];
+    if(fCar.value.trim()) rows.push(['Автомобиль', fCar.value.trim()]);
+    if(bookingCtx && fService.value==='complex'){
+      rows.push(['Класс', bookingCtx.cls],
+        ['Сумма', fmt(bookingCtx.total)+' ₽'+(bookingCtx.disc?` · скидка ${Math.round(bookingCtx.rate*100)}%`:'')],
+        ['Срок работ', daysLabel(bookingCtx.days)]);
+    }
+    const box=$('#okRecap'); box.innerHTML='';
+    rows.forEach(([k,v])=>{
+      const d=document.createElement('div'); d.className='ok-row';
+      const a=document.createElement('span'); a.textContent=k;
+      const b=document.createElement('b'); b.textContent=v;
+      d.append(a,b); box.appendChild(d);
+    });
+    formView.classList.add('hidden'); okView.classList.remove('hidden');
+    $('#okCheck').classList.add('play');
+    $('#okClose').focus();
+  },900);
+});
+
+/* ---------- delegated actions ---------- */
+document.addEventListener('click', e=>{
+  const book=e.target.closest('[data-book]');
+  if(book){ openBooking(book.dataset.book); return; }
+  const add=e.target.closest('[data-add]');
+  if(add){
+    const k=add.dataset.add, had=state.services.has(k);
+    if(!had){ state.services.add(k); render(); }
+    const row=$(`.svc-row[data-svc="${k}"]`);
+    row.classList.remove('rowflash'); void row.offsetWidth; row.classList.add('rowflash');
+    $('#calc').scrollIntoView({behavior:reduced?'auto':'smooth'});
+    toast(had ? 'Услуга уже в вашем расчёте' : `«${SERVICES[k].label}» — в расчёте`);
+  }
+});
+$('#classWrap').addEventListener('click', e=>{
+  const b=e.target.closest('.class-card');
+  if(!b || b.dataset.class===state.cls) return;
+  state.cls=b.dataset.class; render(); flashPrices();
+});
+$('#svcWrap').addEventListener('change', e=>{
+  if(!e.target.matches('input[data-svc-input]')) return;
+  const k=e.target.dataset.svcInput;
+  if(e.target.checked) state.services.add(k);
+  else { state.services.delete(k); if(k==='film') state.options.delete('mat'); }
+  render();
+});
+$('#optWrap').addEventListener('click', e=>{
+  const chip=e.target.closest('.opt-chip');
+  if(!chip) return;
+  if(chip.classList.contains('locked')){ toast('Сначала добавьте «Оклейку зон риска»','warn'); return; }
+  const k=chip.dataset.opt;
+  state.options.has(k) ? state.options.delete(k) : state.options.add(k);
+  render();
+});
+$('#resetCalc').addEventListener('click', ()=>{
+  state.cls='sedan'; state.services=new Set(['film']); state.options=new Set();
+  render(); flashPrices(); toast('Расчёт сброшен к базовому пакету');
+});
+$('#toTop').addEventListener('click', ()=>scrollTo({top:0, behavior:reduced?'auto':'smooth'}));
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ if(modalOpen) closeBooking(); else if(menuOpen) closeMenu(); }
+});
+
+/* ---------- scroll: header / progress / parallax / nav fallback ---------- */
+const progress=$('#progress'), heroWord=$('#heroWord');
+let ticking=false;
+function setActive(id){
+  $$('.nav-link').forEach(a=>{
+    const on=a.dataset.navlink===id;
+    a.classList.toggle('active',on);
+    on ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current');
+  });
+}
+function onScroll(){
+  const y=scrollY;
+  header.classList.toggle('scrolled', y>10);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(h>0 ? Math.min(100, y/h*100) : 0)+'%';
+  if(heroWord && !reduced) heroWord.style.transform=`translateX(${-y*0.12}px)`;
+  if(innerHeight+y >= document.documentElement.scrollHeight-60) setActive('kontakty');
+}
+addEventListener('scroll', ()=>{
+  if(!ticking){ ticking=true; requestAnimationFrame(()=>{ onScroll(); ticking=false; }); }
+},{passive:true});
+
+/* ---------- observers ---------- */
+function runCount(el){
+  const to=+el.dataset.to, suf=el.dataset.suffix||'';
+  if(reduced){ el.textContent=fmt(to)+suf; return; }
+  const t0=performance.now();
+  const step=t=>{ const p=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-p,3);
+    el.textContent=fmt(Math.round(to*e))+suf;
+    if(p<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+if('IntersectionObserver' in window){
+  const revealIO=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }});
+  },{threshold:.12});
+  $$('.reveal').forEach(el=>{ el.style.transitionDelay=(el.dataset.delay||0)+'ms'; revealIO.observe(el); });
+
+  const countIO=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ runCount(en.target); countIO.unobserve(en.target); }});
+  },{threshold:.4});
+  $$('.count').forEach(el=>countIO.observe(el));
+
+  const secIO=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) setActive(en.target.id); });
+  },{rootMargin:'-45% 0px -50% 0px', threshold:0});
+  ['uslugi','etapy','calc','kontakty'].forEach(id=>{ const el=document.getElementById(id); if(el) secIO.observe(el); });
+
+  const calcIO=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ calcInView=en.isIntersecting; updateBar(); });
+  },{threshold:.02});
+  calcIO.observe($('#calc'));
+} else {
+  $$('.reveal').forEach(el=>el.classList.add('in'));
+  $$('.count').forEach(el=>el.textContent=fmt(+el.dataset.to)+(el.dataset.suffix||''));
+}
+
+/* ---------- ember particles ---------- */
+const emb=$('#embers');
+if(emb && !reduced){
+  const cols=['#F97316','#FB923C','#FBBF24','#EF4444'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span'); s.className='ember-p';
+    const size=(2+Math.random()*3).toFixed(1);
+    s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${size}px;height:${size}px;background:${cols[i%4]};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;${size>4?'filter:blur(1px);':''}`;
+    emb.appendChild(s);
+  }
+}
+
+/* ---------- car tilt ---------- */
+const card=$('#carCard');
+if(card && matchMedia('(pointer:fine)').matches && !reduced){
+  const wrap=card.parentElement;
+  wrap.addEventListener('pointermove', e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg)`;
+  });
+  wrap.addEventListener('pointerleave', ()=>{ card.style.transform=''; });
+}
+
+/* ---------- init ---------- */
+render();
+onScroll();
+})();
+</script>
+</body>
+</html>
